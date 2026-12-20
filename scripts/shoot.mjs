@@ -1,0 +1,4 @@
+import { chromium } from "playwright-core";
+export const launch = () => chromium.launch({ channel: "chrome", headless: true, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+export async function page(b, w, h, o = {}) { const c = await b.newContext({ viewport: { width: w, height: h }, locale: "en-US", timezoneId: "Asia/Kolkata", colorScheme: "light", ...o }); const p = await c.newPage(); const seen = new Set(); p.on("console", m => { const s = m.text().slice(0, 300); if (["error", "warning"].includes(m.type()) && !seen.has(s) && seen.size < 12) { seen.add(s); console.log("CONSOLE", s); } }); p.on("pageerror", e => console.log("PAGEERROR", e.message.slice(0, 400))); return p; }
+export async function pick(p, label, text) { const f = p.getByLabel(label, { exact: true }); await f.fill(text); await p.locator(".hits li").first().waitFor(); await f.press("Enter"); }
