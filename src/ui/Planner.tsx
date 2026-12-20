@@ -1,3 +1,4 @@
+import { track } from "./track";
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Bus, Car, ChevronDown, Copy, Minus, Plane, Play, Plus, Route, Ship, Square, TrainFront, Trash2, X } from "lucide-react";
 import { shortestOrder, type Leg, type Quote } from "../engine/cost";
@@ -8,12 +9,14 @@ export const ICON: Record<Mode, typeof Plane> = { flight: Plane, train: TrainFro
 export const MODE: Record<Mode, string> = { flight: "Fly", train: "Train", bus: "Coach", car: "Drive", ferry: "Ferry" };
 export function Step({ value, min, max, onChange, label, unit }: { value: number; min: number; max: number; onChange: (n: number) => void; label: string; unit?: string }) { return <div className="step" role="group" aria-label={label}><button aria-label={`Fewer: ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)}><Minus /></button><output>{value}{unit && <small> {unit}</small>}</output><button aria-label={`More: ${label}`} disabled={value >= max} onClick={() => onChange(value + 1)}><Plus /></button></div>; }
 type Tab = "route" | "cost" | "save" | "know"; const TABS: [Tab, string][] = [["route", "Route"], ["cost", "Cost"], ["save", "Save up"], ["know", "Good to know"]];
+/** One line per name where it fits: the size steps down with the longest word, never below 12px. */
+const fitName = (n: string): React.CSSProperties => { const w = Math.max(...n.split(" ").map(x => x.length)); return w > 16 ? { fontSize: Math.max(12, Math.min(20, 330 / w)) } : {}; };
 export function Planner({ t, q, play, heavy }: { t: Trip; q: Quote; play: number; heavy: boolean }) {
   const [tab, setTab] = useState<Tab>("route"), right = tab === "route" ? "cost" : tab;
   return <>
     <aside className="panel left" data-show={tab === "route"} aria-label="Route"><RoutePanel t={t} q={q} play={play} heavy={heavy} /></aside>
-    <aside className="panel right" data-show={tab !== "route"} aria-label="Estimates"><div className="tabs" role="tablist" style={{ "--ti": TABS.slice(1).findIndex(x => x[0] === right) } as React.CSSProperties}>{TABS.slice(1).map(([k, n]) => <button key={k} role="tab" aria-selected={right === k} onClick={() => setTab(k)}>{n}</button>)}<i className="tab-ink" aria-hidden /></div><div className="scroll" key={right}>{right === "cost" ? <CostPanel t={t} q={q} /> : right === "save" ? <SavePanel t={t} q={q} /> : <KnowPanel t={t} q={q} />}</div></aside>
-    <nav className="mtabs" aria-label="Trip sections">{TABS.map(([k, n]) => <button key={k} aria-current={tab === k} onClick={() => setTab(k)}>{n}</button>)}</nav>
+    <aside className="panel right" data-show={tab !== "route"} aria-label="Estimates"><div className="tabs" role="tablist" style={{ "--ti": TABS.slice(1).findIndex(x => x[0] === right) } as React.CSSProperties}>{TABS.slice(1).map(([k, n]) => <button key={k} role="tab" aria-selected={right === k} onClick={() => (setTab(k), track("tab_viewed", { tab: k }))}>{n}</button>)}<i className="tab-ink" aria-hidden /></div><div className="scroll" key={right}>{right === "cost" ? <CostPanel t={t} q={q} /> : right === "save" ? <SavePanel t={t} q={q} /> : <KnowPanel t={t} q={q} />}</div></aside>
+    <nav className="mtabs" aria-label="Trip sections">{TABS.map(([k, n]) => <button key={k} aria-current={tab === k} onClick={() => (setTab(k), track("tab_viewed", { tab: k }))}>{n}</button>)}</nav>
     {q.legs.length > 0 && <button className="btn playb" onClick={() => play >= 0 ? (globe?.stop(), globe?.fit()) : globe?.play()}>{play >= 0 ? <><Square />Stop</> : <><Play />Play the trip</>}</button>}
   </>;
 }
@@ -27,7 +30,7 @@ function RoutePanel({ t, q, play, heavy }: { t: Trip; q: Quote; play: number; he
   return <div className="scroll">
     <div className="tpass">
       <div className="tp-top"><input className="tname" aria-label="Trip name" value={t.name} placeholder={title(t)} maxLength={80} onChange={e => edit(() => ({ name: e.target.value }))} /></div>
-      <div className="tp-ends"><div><small>From</small><b>{t.stops[0].p.n}</b></div><span className="tp-way" aria-hidden><i />{q.legs[0]?.pick ? (() => { const V = VEH[q.legs[0].pick!.mode]; return <V />; })() : null}<i /></span><div><small>To</small><b>{t.stops.length > 1 ? t.stops[t.stops.length - 1].p.n : "Somewhere"}</b></div></div>
+      <div className="tp-ends" data-tight={Math.max(t.stops[0].p.n.length, t.stops.at(-1)!.p.n.length) > 13 || undefined}><div><small>From</small><b style={fitName(t.stops[0].p.n)}>{t.stops[0].p.n}</b></div><span className="tp-way" aria-hidden><i />{q.legs[0]?.pick ? (() => { const V = VEH[q.legs[0].pick!.mode]; return <V />; })() : null}<i /></span><div><small>To</small>{(() => { const n = t.stops.length > 1 ? t.stops[t.stops.length - 1].p.n : "Somewhere"; return <b style={fitName(n)}>{n}</b>; })()}</div></div>
       <div className="tp-meta"><div className="field"><label htmlFor="d">Leave on</label><input id="d" type="date" value={t.start} onChange={e => e.target.value && edit(() => ({ start: e.target.value }))} /></div><div className="field"><span className="lab">Travellers</span><Step label="travellers" value={t.people} min={1} max={20} onChange={n => edit(() => ({ people: n }))} /></div></div>
       <p className="sub">{fdate(q.arrive[0])} to {fdate(q.end, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}, {q.days} days</p>
       <div className="tp-stub"><span>Likely for {t.people === 1 ? "one" : t.people}</span><Roll text={t.stops.length > 1 ? money(q.total, t.currency) : "—"} /></div>

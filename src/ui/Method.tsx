@@ -13,6 +13,6 @@ export function Method({ onClose, cur }: { onClose: () => void; cur: string }) {
     <h3>Sleeping, eating, getting about</h3><p>We take the US government's standard 2027 rates ({money(113, cur)} a night, {money(68, cur)} a day for meals and extras) and move them by the World Bank price level of each country. Big cities cost more. Shoestring means a shared room. Splurge means about two and a half times the middle.</p>
     <h3>The range</h3><p>We price your trip 1,500 times, with every cost moving inside its own range. Eight in ten of those prices fall between the two figures shown. The ranges are our judgement, so treat the odds as a guide.</p>
     <h3>What we do not know</h3><p>Live fares, festivals, sold-out weeks, exact visa fees and your taste in dinner. When you learn a real price, put it in and the total follows.</p>
-    <h3>Your trips</h3><p>They stay in this browser. There is no account and no tracking. A shared link carries the trip inside the link itself.</p>
+    <h3>Your trips</h3><p>They stay in this browser. There is no account and no cookies. A shared link carries the trip inside the link itself. We count visits and watch anonymous session replays to fix the site, with every typed field hidden. <a href="/privacy.html">What we collect</a>.</p>
     <h3>Where the data comes from</h3><ul className="src">{SRC.map(([a, b, u]) => <li key={a}><span>{a}</span><a href={u} target="_blank" rel="noreferrer">{b}</a></li>)}</ul></div></dialog>;
 }

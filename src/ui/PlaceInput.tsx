@@ -1,3 +1,4 @@
+import { track } from "./track";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Place } from "../engine/types";
 import { useStore, world } from "./store";
@@ -6,7 +7,7 @@ export function PlaceInput({ label, value, onPick, placeholder, auto, hideLabel 
   const ready = useStore().ready, id = useId(), [q, setQ] = useState(value?.n ?? ""), [open, setOpen] = useState(false), [at, setAt] = useState(0), box = useRef<HTMLDivElement>(null);
   useEffect(() => setQ(value?.n ?? ""), [value]);
   const hits = useMemo(() => ready && open && q.trim() ? world.search(q) : [], [q, open, ready]);
-  const pick = (p: Place) => { setQ(p.n); setOpen(false); onPick(p); };
+  const pick = (p: Place) => { setQ(p.n); setOpen(false); onPick(p); track("place_picked", { field: /^Stop|Next/.test(label) ? "stop" : label.toLowerCase(), country: p.cc, place: p.n }); };
   return <div className="field place" ref={box} onBlur={e => { if (!box.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
     <label htmlFor={id} className={hideLabel ? "sr" : ""}>{label}</label>
     <input id={id} autoFocus={auto} value={q} placeholder={placeholder} autoComplete="off" spellCheck={false} role="combobox" aria-expanded={hits.length > 0} aria-controls={id + "l"} aria-activedescendant={hits.length ? `${id}o${at}` : undefined}

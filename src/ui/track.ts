@@ -1,0 +1,25 @@
+/**
+ * Product analytics with PostHog, loaded after the page has drawn so it never slows the globe.
+ * Cookieless: nothing is written to cookies or storage, visitors are counted with a daily server side hash.
+ * Session replays mask every input. Events queue until the library arrives.
+ */
+type Props = Record<string, string | number | boolean | null | undefined>;
+const KEY = "phc_xjfFgbjeTysXyepSi24E3uBJhkYgHqxqhkQe5GUDjziu";
+const queue: [string, Props][] = [];
+let ph: { capture: (e: string, p?: Props) => void } | null = null;
+const local = /^(localhost|127\.|\[::1\])/.test(location.hostname);
+
+export function track(event: string, props: Props = {}) { if (local) return; if (ph) ph.capture(event, props); else queue.push([event, props]); }
+
+export function startAnalytics() {
+  if (local || navigator.webdriver) return;
+  const go = () => import("posthog-js").then(({ default: posthog }) => {
+    posthog.init(KEY, {
+      api_host: "https://us.i.posthog.com", defaults: "2025-11-30", cookieless_mode: "always", person_profiles: "identified_only",
+      capture_pageview: true, capture_pageleave: true, autocapture: true,
+      session_recording: { maskAllInputs: true, maskTextSelector: "input,textarea,[data-private]" },
+    });
+    ph = posthog; queue.splice(0).forEach(([e, p]) => posthog.capture(e, p));
+  });
+  if ("requestIdleCallback" in window) requestIdleCallback(() => setTimeout(go, 1500), { timeout: 5000 }); else setTimeout(go, 3000);
+}

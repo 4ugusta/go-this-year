@@ -1,3 +1,4 @@
+import { track } from "./track";
 import { useSyncExternalStore } from "react";
 import { World } from "../engine/data";
 import type { Place, Stop, Trip } from "../engine/types";
@@ -28,14 +29,14 @@ export function clean(x: any): Trip | null {
 }
 export function defaultStart() { const n = new Date(), y = goalYear(n), d = new Date(Date.UTC(y, y > n.getFullYear() ? 3 : n.getMonth() + 3, 10)); while (d.getUTCDay() !== 6) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
 export function draft(places: Place[], nights: number[] = [], extra: Partial<Trip> = {}): Trip { return { id: uid(), name: "", start: defaultStart(), people: 2, style: 1, currency: s.prefs.currency || "USD", passport: s.prefs.passport || "US", ret: true, car: "rent", stops: places.map((p, i) => ({ id: uid(), p, nights: i ? nights[i] ?? 4 : 0 })), modes: {}, over: {}, off: {}, budget: null, saved: 0, went: false, updated: Date.now(), ...extra }; }
-export function newTrip(places: Place[], nights: number[] = [], extra: Partial<Trip> = {}) { const t = draft(places, nights, extra); set({ trips: [t, ...s.trips], id: t.id }); history.pushState(null, "", "#trip=" + t.id); return t; }
+export function newTrip(places: Place[], nights: number[] = [], extra: Partial<Trip> = {}) { const t = draft(places, nights, extra); track("trip_planned", { stops: places.length, from_country: places[0]?.cc, to_country: places.at(-1)?.cc, to_place: places.at(-1)?.n, idea: extra.name || null, currency: t.currency }); set({ trips: [t, ...s.trips], id: t.id }); history.pushState(null, "", "#trip=" + t.id); return t; }
 export function open(id: string | null) { set({ id }); history.pushState(null, "", id ? "#trip=" + id : location.pathname); }
 export function remove(id: string) { const old = s.trips, t = old.find(x => x.id === id); set({ trips: old.filter(x => x.id !== id), id: s.id === id ? null : s.id }); toast(`${t ? title(t) : "Trip"} deleted.`, () => t && set({ trips: [t, ...s.trips] })); }
 export const title = (t: Trip) => t.name || (t.stops.length > 1 ? t.stops.slice(1).map(x => x.p.n).slice(0, 3).join(", ") + (t.stops.length > 4 ? ` and ${t.stops.length - 4} more` : "") : `A trip from ${t.stops[0].p.n}`);
 const b64 = (u: Uint8Array) => btoa(Array.from(u, c => String.fromCharCode(c)).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const pipe = async (u: Uint8Array, t: any, max = 4e5) => { const r = new Blob([u as BlobPart]).stream().pipeThrough(t).getReader() as ReadableStreamDefaultReader<Uint8Array>, parts: Uint8Array[] = []; let n = 0; for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (n > max) throw new Error("too big"); parts.push(value); } const o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o; };
 /** The whole trip travels inside the link, so sharing needs no server. What you have saved stays out of it. */
-export async function link(t: Trip) { const { saved, went, updated, budget, ...pub } = t; return `${location.origin}${location.pathname}#t=${b64(await pipe(new TextEncoder().encode(JSON.stringify(pub)), new CompressionStream("deflate-raw")))}`; }
+export async function link(t: Trip) { track("share_link_made", { stops: t.stops.length }); const { saved, went, updated, budget, ...pub } = t; return `${location.origin}${location.pathname}#t=${b64(await pipe(new TextEncoder().encode(JSON.stringify(pub)), new CompressionStream("deflate-raw")))}`; }
 export async function unlink(h: string) { const raw = Uint8Array.from(atob(h.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)); return clean(JSON.parse(new TextDecoder().decode(await pipe(raw, new DecompressionStream("deflate-raw"))))); }
 export async function boot() {
   try { await world.load(); } catch { set({ failed: true }); return; }

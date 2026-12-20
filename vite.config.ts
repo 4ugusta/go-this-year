@@ -1,3 +1,23 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-export default defineConfig({ base: "./", plugins: [react()], build: { chunkSizeWarningLimit: 900 } });
+
+// GitHub Pages cannot send response headers, so the production page carries its security policy as meta tags.
+// Only PostHog (analytics and session replay, see src/ui/track.ts) may be reached besides this site.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' https://us-assets.i.posthog.com",
+  "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com",
+  "img-src 'self' data: blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+const secure = (): Plugin => ({
+  name: "secure-meta", apply: "build",
+  transformIndexHtml: html => html.replace("<head>", `<head>\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`),
+});
+export default defineConfig({ base: "./", plugins: [react(), secure()], build: { chunkSizeWarningLimit: 900 } });

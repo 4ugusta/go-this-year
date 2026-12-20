@@ -1,0 +1,15 @@
+@font-face{font-family:YS;src:url(/fonts/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:OV;src:url(/fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:linear-gradient(in oklch 180deg,oklch(.8 .08 238),oklch(.9 .05 225) 55%,oklch(.94 .045 85));min-height:100%}
+body{margin:0;font:17px/1.6 OV,system-ui,sans-serif;color:oklch(.27 .06 262)}
+main{max-width:42rem;margin:0 auto;padding:40px 22px 80px}
+.brand{display:inline-flex;gap:10px;align-items:center;font:22px YS,serif;color:inherit;text-decoration:none;margin-bottom:40px}
+.brand img{width:30px;height:30px}
+h1{font:400 clamp(34px,6vw,52px)/1.1 YS,serif;letter-spacing:-.01em;margin:0 0 20px}
+h2{font:400 24px/1.25 YS,serif;margin:36px 0 8px}
+.card{background:oklch(.985 .004 250);border-radius:12px;padding:28px 30px;box-shadow:0 1px 2px oklch(.25 .05 255/.08),0 8px 24px oklch(.25 .05 255/.08)}
+a{color:oklch(.42 .13 255)}
+ul{padding-left:20px}li{margin:6px 0}
+.btn{display:inline-block;margin-top:24px;background:oklch(.86 .172 88);color:oklch(.25 .06 262);font-weight:650;padding:12px 22px;border-radius:6px;text-decoration:none}
+small{color:oklch(.45 .04 262)}

@@ -1,6 +1,7 @@
+import { track } from "./track";
 import type { Quote } from "../engine/cost"; import type { Trip } from "../engine/types"; import type { Globe } from "../globe/Globe";
 import { promise } from "./SavePanel"; import { fdate, money, title, usd } from "./store";
-export function save(name: string, type: string, body: BlobPart) { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([body], { type })); a.href = u; a.download = name.replace(/[\\/:*?"<>|]/g, "").slice(0, 90); a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
+export function save(name: string, type: string, body: BlobPart) { track("file_downloaded", { kind: name.split(".").pop() || "" }); const a = document.createElement("a"), u = URL.createObjectURL(new Blob([body], { type })); a.href = u; a.download = name.replace(/[\\/:*?"<>|]/g, "").slice(0, 90); a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
 const cell = (s: string) => `"${(/^[=+\-@\t]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
 export const csv = (t: Trip, q: Quote) => "\ufeff" + [["Kind", "Item", `Low ${t.currency}`, `Likely ${t.currency}`, `High ${t.currency}`, "Your own price"].map(cell).join(","), ...q.lines.filter(l => !l.off).map(l => [cell(l.cat), cell(l.label), ...[l.lo, l.typ, l.hi].map(v => Math.round(v * usd(t))), l.fixed ? "yes" : "no"].join(","))].join("\r\n");
 export function ics(t: Trip, q: Quote, each: string, months: number) {
@@ -10,7 +11,7 @@ export function ics(t: Trip, q: Quote, each: string, months: number) {
   if (each) { const n = new Date(), f = new Date(Date.UTC(n.getFullYear(), n.getMonth() + 1, 1)); ev("save", f, next(f), `Put aside ${each} for ${title(t)}`, [`RRULE:FREQ=MONTHLY;COUNT=${months}`, "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Trip money", "TRIGGER:PT9H", "END:VALARM"]); }
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Go This Year//EN", ...E, "END:VCALENDAR"].join("\r\n");
 }
-export async function card(t: Trip, q: Quote, g: Globe | null) {
+export async function card(t: Trip, q: Quote, g: Globe | null) { track("resolution_card_made", { stops: t.stops.length });
   await document.fonts.load("700 60px 'Overpass Variable'"); const c = document.createElement("canvas"); c.width = 1080; c.height = 1350; const x = c.getContext("2d")!, gr = x.createLinearGradient(0, 0, 0, 1350); gr.addColorStop(0, "#0e2a5c"); gr.addColorStop(0.26, "#1b4a8c"); gr.addColorStop(1, "#1b4a8c"); x.fillStyle = gr; x.fillRect(0, 0, 1080, 1350);
   if (g) { x.drawImage(g.snapshot(1080, 1000), 0, 350); const f = x.createLinearGradient(0, 350, 0, 600); f.addColorStop(0, "#1b4a8c"); f.addColorStop(1, "#1b4a8c00"); x.fillStyle = f; x.fillRect(0, 349, 1080, 251); const d = x.createLinearGradient(0, 1180, 0, 1350); d.addColorStop(0, "#0e2a5c00"); d.addColorStop(1, "#0e2a5cdd"); x.fillStyle = d; x.fillRect(0, 1180, 1080, 170); }
   const F = (w: number, s: number) => (x.font = `${w} ${s}px 'Overpass Variable', sans-serif`), wrapT = (s: string, w: number) => { const L: string[] = []; let l = ""; for (const k of s.split(" ")) { if (x.measureText(l + " " + k).width > w && l) { L.push(l); l = k; } else l = l ? l + " " + k : k; } return [...L, l]; };

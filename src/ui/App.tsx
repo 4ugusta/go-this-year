@@ -1,3 +1,4 @@
+import { track } from "./track";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Moon, Plus, Scan, Sun } from "lucide-react";
 import { quote } from "../engine/cost";
@@ -14,7 +15,7 @@ export function App() {
     g.onPick = (la, lo, x, y) => { if (!current()) return; const p = world.nearest(la, lo); setDrop(p ? { p, x, y } : null); if (!p) toast("Open water. Pick somewhere near a town."); }; } catch { setGl("none"); } }, []);
   useEffect(() => { document.documentElement.dataset.theme = night ? "night" : "day"; }, [night]);
   const inset = () => { if (!globe) return; const w = innerWidth, h = innerHeight; globe.inset = !current() ? (w > 900 ? { l: w * 0.47, r: 0, t: 40, b: 0 } : { l: 0, r: 0, t: 0, b: h - (w < 600 ? 390 : 460) }) : w > 1180 ? { l: 408, r: 408, t: 64, b: 24 } : { l: 0, r: 0, t: 56, b: w > 760 ? 24 : 16 }; };
-  const has = !!t; useEffect(() => { inset(); globe?.setMode(has ? "plan" : "home", night); const f = () => { inset(); if (current()) globe?.fit(); }; addEventListener("resize", f); return () => removeEventListener("resize", f); }, [has, night, gl]);
+  const has = !!t; useEffect(() => { inset(); if (globe && has) globe.keepWhole = false; globe?.setMode(has ? "plan" : "home", night); const f = () => { inset(); if (current()) globe?.fit(); }; addEventListener("resize", f); return () => removeEventListener("resize", f); }, [has, night, gl]);
   const q = useMemo(() => t && s.ready ? quote(world, t) : null, [t, s.ready, s.heavy]);
   const sig = t && q ? JSON.stringify([t.id, t.stops.map(x => [x.p.n, x.p.lat]), q.legs.map(l => [l.key, l.pick?.mode, l.pick?.path.length])]) : "";
   useEffect(() => { if (!t || !q || gl !== "on") return; inset(); const seen = new Set<string>(); globe!.setTrip(t.stops.map((x, i) => ({ id: x.id, p: x.p, n: i, home: i === 0 })).filter(x => { const k = x.p.n + x.p.lat; if (seen.has(k)) return false; seen.add(k); return true; }), q.legs.filter(l => l.pick).map(l => ({ key: l.key, mode: l.pick!.mode, path: l.pick!.path }))); setDrop(null); }, [sig, gl]);
@@ -25,8 +26,8 @@ export function App() {
       {drop && t && <div className="drop" style={{ left: Math.max(120, Math.min(drop.x, innerWidth - 120)), top: drop.y }}><b>{drop.p.n}</b><span>{where(drop.p)}</span><div><button className="btn pri sm" onClick={addDrop}>Add to the trip</button><button className="btn sm" onClick={() => setDrop(null)}>Close</button></div></div>}
       {t && <div className="gctl"><button aria-label="Zoom in" onClick={() => globe?.zoom(0.75)}><Plus /></button><button aria-label="Zoom out" onClick={() => globe?.zoom(1.33)}><Minus /></button><button aria-label="Show the whole trip" onClick={() => { globe?.stop(); globe?.fit(); }}><Scan /></button></div>}
     </div>
-    <header><button className="brand" onClick={() => open(null)}><img src="./icon.svg" alt="" width={26} height={26} />Go This Year</button><nav>{t && s.trips.length > 0 && <button onClick={() => open(null)}>All trips</button>}<button onClick={() => setMethod(true)}>How we estimate</button>{t && <button className="ico" aria-label={night ? "Switch to day" : "Switch to night"} onClick={() => set({ prefs: { ...s.prefs, night: !night } })}>{night ? <Sun /> : <Moon />}</button>}</nav></header>
-    {s.failed ? <div className="fail"><h1>The place list did not load.</h1><button className="btn pri" onClick={() => location.reload()}>Load it again</button></div> : t && q ? <Planner t={t} q={q} play={play} heavy={s.heavy} /> : <Home mid={mid} onMethod={() => setMethod(true)} />}
+    <header><button className="brand" onClick={() => open(null)}><img src="./icon.svg" alt="" width={26} height={26} />Go This Year</button><nav>{t && s.trips.length > 0 && <button onClick={() => open(null)}>All trips</button>}<button onClick={() => (setMethod(true), track("method_opened"))}>How we estimate</button>{t && <button className="ico" aria-label={night ? "Switch to day" : "Switch to night"} onClick={() => set({ prefs: { ...s.prefs, night: !night } })}>{night ? <Sun /> : <Moon />}</button>}</nav></header>
+    {s.failed ? <div className="fail"><h1>The place list did not load.</h1><button className="btn pri" onClick={() => location.reload()}>Load it again</button></div> : t && q ? <Planner t={t} q={q} play={play} heavy={s.heavy} /> : <Home mid={mid} onMethod={() => (setMethod(true), track("method_opened"))} />}
     {method && <Method onClose={() => setMethod(false)} cur={t?.currency ?? s.prefs.currency ?? "USD"} />}
     <div className="toast" role="status" data-on={!!s.toast}>{s.toast && <><span>{s.toast.text}</span>{s.toast.undo && <button onClick={() => { s.toast!.undo!(); set({ toast: null }); }}>Undo</button>}</>}</div>
   </div>;

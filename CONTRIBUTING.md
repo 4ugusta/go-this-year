@@ -26,7 +26,7 @@ By opening a pull request you agree that:
 
 ## House rules
 
-- No AI features, no accounts, no tracking, no server. The site must stay a folder of static files.
+- No AI features, no accounts, no cookies, no ads, no server. The site must stay a folder of static files. Analytics go only through `src/ui/track.ts`.
 - Every price assumption lives in `src/engine/model.ts` with its source written next to it.
 - Illustrations follow `design/DESIGN.md`: flat fills from the atlas palette and a 2px ink line.
 - Maps follow India's official borders (`data-raw/admin0-ind`, Natural Earth's India view).

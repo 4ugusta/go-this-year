@@ -164,3 +164,18 @@ input:focus-visible,select:focus-visible,input:focus,select:focus{outline:none}
 .topline .brandline{flex:none;white-space:nowrap}
 @media(max-width:1360px) and (min-width:901px){.topline .herofoot span{display:none}}
 @media(max-width:760px){.pass-ends{grid-template-columns:1fr}.topline .herofoot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px 6px}.topline .herofoot .lnk{padding:2px 0}}
+.roll-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.roll-in{user-select:none}
+.roll{position:relative}
+/* long place names wrap and step down a size rather than being cut off */
+.tp-ends b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+.tp-ends b[data-long]{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.tp-ends{align-items:center}
+input{text-overflow:ellipsis}
+a.lnk{text-decoration:none}a.lnk:hover{text-decoration:underline}
+@media(max-width:760px){.plan header{left:0;right:0;padding:0 12px}.plan header nav{gap:6px}.plan header nav button{font-size:13px;padding-inline:9px}}
+@media(max-width:900px) and (min-width:761px){.topline{margin-bottom:350px}}
+.tp-ends b{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.tp-ends b[data-long="2"]{font-size:13.5px}
+.tp-ends[data-tight]{grid-template-columns:1fr 40px 1fr}.tp-ends[data-tight] .tp-way i{display:none}.tp-ends b{overflow-wrap:anywhere}
+.tp-ends[data-tight]{grid-template-columns:1fr;gap:6px}.tp-ends[data-tight] .tp-way{display:none}.tp-ends[data-tight]>div:last-child{text-align:left}.tp-ends[data-tight]>div{display:flex;align-items:baseline;gap:10px}.tp-ends[data-tight] small{flex:none;width:38px}

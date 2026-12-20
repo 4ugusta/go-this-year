@@ -4,7 +4,7 @@
 
 Plan a trip from one place to another, with stops in between. See the likely cost, the time, the weather and the papers, then what to set aside each month until you leave.
 
-Free, no account, no AI, no API keys and no server. The build is a folder of static files that any free static host can serve.
+Free, no account, no cookies, no AI and no server. The build is a folder of static files that any free static host can serve.
 
 ## Run it
 
@@ -23,6 +23,10 @@ npm run build    # static site in dist/
 - **The globe** is three.js. Every vehicle and landmark is drawn in code in `src/globe/models.ts`, so adding one is a few lines.
 
 `npm run data` downloads the open sources again and rebuilds `public/data` and `public/tex`. Run it every few months to refresh exchange rates and visa rules.
+
+## Analytics
+
+The live site counts visits and records anonymous session replays with PostHog in cookieless mode, with every typed field masked. Nothing is sent from `localhost`. See `src/ui/track.ts` and `public/privacy.html`.
 
 ## Known limits
 

@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from "react";
+import { track } from "./track";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Plus, Trash2, Upload, X } from "lucide-react";
-import { useEffect } from "react";
 import { globe } from "./App"; import { POSTCARD, VEH } from "./art"; import { Roll } from "./Roll"; import { MODE } from "./Planner";
 import { legKey, parseDate, quote } from "../engine/cost";
 import type { Mode, Place } from "../engine/types";
@@ -16,19 +16,20 @@ export function Home({ mid, onMethod }: { mid: string; onMethod: () => void }) {
   const days = Math.ceil((+new Date(y, 0, 1) - +now) / 864e5), left = Math.ceil((+new Date(y + 1, 0, 1) - +now) / 864e5);
   const go = (e: React.FormEvent) => { e.preventDefault(); if (!a || !b) return setErr(!a ? "Pick where you start from the list." : "Pick where you are going from the list."); newTrip([a, ...via.filter(Boolean) as Place[], b]); };
   const ideaTrip = (x: (typeof IDEAS)[0]) => { const p = x.s.map(([n, c]) => world.find(n, c)).filter(Boolean) as Place[]; return { p, modes: Object.fromEntries(p.map((x2, i) => [legKey(x2, p[(i + 1) % p.length]), x.m])) }; };
-  const idea = (x: (typeof IDEAS)[0]) => { const { p, modes } = ideaTrip(x); if (a && a.n !== p[0].n) newTrip([a, ...p], x.n, { name: x.t, modes }); else newTrip(p, x.n.slice(1), { name: x.t, modes }); };
+  const idea = (x: (typeof IDEAS)[0]) => { track("idea_opened", { idea: x.t }); const { p, modes } = ideaTrip(x); if (a && a.n !== p[0].n) newTrip([a, ...p], x.n, { name: x.t, modes }); else newTrip(p, x.n.slice(1), { name: x.t, modes }); };
   const rows = useMemo(() => s.ready ? [...s.trips].sort((p, q) => Number(p.went) - Number(q.went) || p.start.localeCompare(q.start)).map(t => ({ t, q: quote(world, t) })) : [], [s.trips, s.ready, s.heavy]);
-  const load = async (f?: File) => { if (!f) return; try { const j = JSON.parse(await f.text()), list = (Array.isArray(j) ? j : [j]).map(clean).filter(Boolean) as any[]; if (!list.length) throw 0; const ids = new Set(get().trips.map(t => t.id)); set({ trips: [...list.map(t => ids.has(t.id) ? { ...t, id: uid() } : t), ...get().trips] }); toast(`${list.length} trip${list.length > 1 ? "s" : ""} added to your list.`); } catch { toast("That file does not hold any trips from this site."); } if (file.current) file.current.value = ""; };
+  const load = async (f?: File) => { if (!f) return; track("file_imported"); try { const j = JSON.parse(await f.text()), list = (Array.isArray(j) ? j : [j]).map(clean).filter(Boolean) as any[]; if (!list.length) throw 0; const ids = new Set(get().trips.map(t => t.id)); set({ trips: [...list.map(t => ids.has(t.id) ? { ...t, id: uid() } : t), ...get().trips] }); toast(`${list.length} trip${list.length > 1 ? "s" : ""} added to your list.`); } catch { toast("That file does not hold any trips from this site."); } if (file.current) file.current.value = ""; };
   const cur = s.prefs.currency || "USD", night = s.prefs.night ?? matchMedia("(prefers-color-scheme: dark)").matches;
   const live = useMemo(() => { if (!s.ready || !a || !b) return null; const t = draft([a, ...via.filter(Boolean) as Place[], b], [], { people: 1, currency: cur }); return { t, q: quote(world, t) }; }, [s.ready, s.heavy, a, b, via, cur]);
+  useEffect(() => { if (live) track("trip_previewed", { from_country: a?.cc, to_country: b?.cc, to_place: b?.n, stops: live.t.stops.length, days: live.q.days }); }, [live]);
   const stamps = useMemo(() => s.ready ? IDEAS.map(x => { const { p, modes } = ideaTrip(x); const t = draft(p, x.n.slice(1), { people: 1, currency: cur, modes }); return quote(world, t); }) : [], [s.ready, s.heavy, cur]);
   const lsig = live ? JSON.stringify(live.q.legs.map(l => [l.key, l.pick?.mode, l.pick?.path.length])) : "";
-  useEffect(() => { if (!globe) return; if (!live) { globe.setMode("home", night); return; } globe.setMode("plan", night); globe.setTrip(live.t.stops.map((x, i) => ({ id: x.id, p: x.p, n: i, home: i === 0 })), live.q.legs.filter(l => l.pick).map(l => ({ key: l.key, mode: l.pick!.mode, path: l.pick!.path }))); }, [lsig]);
+  useEffect(() => { if (!globe) return; if (!live) { globe.setMode("home", night); return; } globe.keepWhole = innerWidth > 900; globe.setMode("plan", night); globe.setTrip(live.t.stops.map((x, i) => ({ id: x.id, p: x.p, n: i, home: i === 0 })), live.q.legs.filter(l => l.pick).map(l => ({ key: l.key, mode: l.pick!.mode, path: l.pick!.path }))); }, [lsig]);
   const main = live?.q.legs[0]?.pick, Vh = main ? VEH[main.mode] : null, today = new Date();
   return <main className="hero"><div className="col">
-    <div className="topline"><p className="brandline"><img src="./icon.svg" alt="" width={30} height={30} />Go This Year</p><p className="herofoot"><span>Free, no account, nothing leaves your device.</span><button className="lnk" onClick={onMethod}>How we estimate</button></p></div>
-    <h1>Where will you finally go in {y}?</h1>
-    <p className="lede">Put in the trip you keep putting off. See what it is likely to cost, then what to set aside each month until you leave.</p>
+    <div className="topline"><p className="brandline"><img src="./icon.svg" alt="" width={30} height={30} />Go This Year</p><p className="herofoot"><span>Free, no account, no cookies.</span><button className="lnk" onClick={onMethod}>How we estimate</button><a className="lnk" href="/privacy.html">Privacy</a></p></div>
+    <h1>Finally go this year.</h1>
+    <p className="lede">Go This Year prices the trip you keep putting off for {y}: what it will likely cost, how long it takes, and what to set aside each month until you leave.</p>
     <form onSubmit={go} className="pass" data-live={!!live}>
       <div className="pass-main">
         <div className="pass-ends">
