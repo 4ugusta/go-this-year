@@ -26,7 +26,7 @@ npm run build    # static site in dist/
 
 ## Analytics
 
-The live site counts visits and records anonymous session replays with PostHog in cookieless mode, with every typed field masked. Nothing is sent from `localhost`. See `src/ui/track.ts` and `public/privacy.html`.
+The live site counts visits and records anonymous session replays with PostHog with memory only storage (no cookies), with every typed field masked. Nothing is sent from `localhost`. See `src/ui/track.ts` and `public/privacy.html`.
 
 ## Known limits
 

@@ -1,6 +1,7 @@
 /**
  * Product analytics with PostHog, loaded after the page has drawn so it never slows the globe.
- * Cookieless: nothing is written to cookies or storage, visitors are counted with a daily server side hash.
+ * No cookies: memory only persistence writes nothing to the device; each visit gets a random id that dies with the tab.
+ * (PostHog's cookieless_mode cannot record sessions, so it is not used.)
  * Session replays mask every input. Events queue until the library arrives.
  */
 type Props = Record<string, string | number | boolean | null | undefined>;
@@ -27,7 +28,7 @@ export function startAnalytics() {
   started = true;
   const go = () => import("posthog-js").then(({ default: posthog }) => {
     posthog.init(KEY, {
-      api_host: "https://us.i.posthog.com", defaults: "2025-11-30", cookieless_mode: "always", person_profiles: "identified_only",
+      api_host: "https://us.i.posthog.com", defaults: "2025-11-30", persistence: "memory", person_profiles: "identified_only",
       capture_pageview: true, capture_pageleave: true, autocapture: true,
       session_recording: { maskAllInputs: true, maskTextSelector: "input,textarea,[data-private]", blockSelector: ".ph-no-capture" },
       // The part after # can hold a whole shared trip, and we promise it never reaches a server: drop it everywhere.
