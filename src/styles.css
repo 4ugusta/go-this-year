@@ -193,3 +193,20 @@ a.lnk{text-decoration:none}a.lnk:hover{text-decoration:underline}
 .curpick{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}.curpick select{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;padding:0 2px;cursor:pointer}.curpick select:hover{text-decoration:underline}
 [data-theme=night] .curpick select option{color:#111}
 .pass-stub .curpick{font-size:13px;color:var(--a-ink);opacity:.85;margin-top:2px}
+/* 21 Dec: on desktop the links sit apart from the logo, top right, one centred line */
+.herofoot .lnk,.herofoot .curpick{display:inline-flex;align-items:center;line-height:20px}
+@media(min-width:901px){
+.topline .herofoot{position:fixed;top:calc(clamp(18px,3.2vh,36px) - 4px);right:clamp(16px,2.5vw,36px);z-index:7;pointer-events:auto;display:flex;align-items:center;gap:2px;white-space:nowrap;margin:0;padding:4px;border-radius:10px;background:oklch(.99 .004 250/.9);box-shadow:0 1px 2px oklch(.3 .06 262/.08),0 4px 12px oklch(.3 .06 262/.08)}
+.topline .herofoot span{display:inline;padding:0 10px 0 8px;color:oklch(.42 .05 258)}
+.topline .herofoot .lnk{padding:7px 12px 5px;border-radius:6px;font-size:14px;font-weight:600}
+.topline .herofoot .lnk:hover{background:oklch(.27 .055 262/.07)}
+.topline .herofoot .mode svg{margin-top:-2px}
+[data-theme=night] .topline .herofoot{background:oklch(.27 .05 262/.92)}
+[data-theme=night] .topline .herofoot span{color:oklch(.82 .03 255)}
+[data-theme=night] .topline .herofoot .lnk:hover{background:oklch(1 0 0/.1)}
+}
+@media(max-width:760px){
+.topline .herofoot{flex-direction:row;align-items:center;gap:0;padding:3px;border-radius:10px}
+.topline .herofoot span{display:none}
+.topline .herofoot .lnk{padding:7px 10px 5px;font-size:14px}
+}
