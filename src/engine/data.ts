@@ -17,11 +17,11 @@ export class World {
     this.R = R; this.C = C; this.visa = visa; this.fx = fx; this.keys = R.name.map(norm);
     this.air = air.map(([code, n, lat, lon, size, cc]: any) => ({ code, n, lat, lon, size, cc }));
   }
-  async load(base = "./data/") {
+  async load(base = "/data/") {
     const j = (f: string) => fetch(base + f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
     const [R, C, air, visa, fx] = await Promise.all(["places.json", "countries.json", "airports.json", "visa.json", "fx.json"].map(j)); this.init(R, C, air, visa, fx);
   }
-  async loadHeavy(base = "./data/") {
+  async loadHeavy(base = "/data/") {
     const b = (f: string) => fetch(base + f).then(r => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); });
     const [ro, ra, cl] = await Promise.all([b("roads.bin"), b("rail.bin"), b("climate.bin")]);
     this.roads = new Graph(ro); this.rail = new Graph(ra); this.climate = new Int8Array(cl);

@@ -25,13 +25,13 @@ export class Globe {
     this.size(); new ResizeObserver(() => this.size()).observe(cv.parentElement!); this.build();
   }
   async build() {
-    const big = this.r.capabilities.maxTextureSize >= 8192 && innerWidth > 900, h = await img("./tex/height.png"), c = document.createElement("canvas"); c.width = GW; c.height = GH; const g = c.getContext("2d", { willReadFrequently: true })!; g.drawImage(h, 0, 0, GW, GH); const d = g.getImageData(0, 0, GW, GH).data;
+    const big = this.r.capabilities.maxTextureSize >= 8192 && innerWidth > 900, h = await img("/tex/height.png"), c = document.createElement("canvas"); c.width = GW; c.height = GH; const g = c.getContext("2d", { willReadFrequently: true })!; g.drawImage(h, 0, 0, GW, GH); const d = g.getImageData(0, 0, GW, GH).data;
     for (let j = 0; j <= GH; j++) for (let i = 0; i <= GW; i++) { const v = d[(Math.min(j, GH - 1) * GW + (i % GW)) * 4] / 255; this.hgt[j * (GW + 1) + i] = v * v; }
     const pos = new Float32Array((GW + 1) * (GH + 1) * 3), uv = new Float32Array((GW + 1) * (GH + 1) * 2), ix = new Uint32Array(GW * GH * 6), v = new T.Vector3(); let q = 0;
     for (let j = 0; j <= GH; j++) for (let i = 0; i <= GW; i++) { const n = j * (GW + 1) + i; vec(90 - (j * 180) / GH, (i * 360) / GW - 180, 1 + this.hgt[n] * LIFT, v); pos.set([v.x, v.y, v.z], n * 3); uv.set([i / GW, 1 - j / GH], n * 2); if (i < GW && j < GH) { const a = n, b = n + GW + 1; ix.set([a, b, a + 1, b, b + 1, a + 1], q); q += 6; } }
     const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(pos, 3)); geo.setAttribute("uv", new T.BufferAttribute(uv, 2)); geo.setIndex(new T.BufferAttribute(ix, 1)); geo.computeVertexNormals();
     const tex = async (f: string) => { const t = new T.Texture(await img(f)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.wrapS = T.RepeatWrapping; t.needsUpdate = true; return t; };
-    this.earth = new T.ShaderMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, uniforms: { map: { value: await tex("./tex/earth-4096.webp") }, sun: { value: new T.Vector3(0, 0, 1) }, night: { value: 1 }, eye: { value: new T.Vector3() } },
+    this.earth = new T.ShaderMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, uniforms: { map: { value: await tex("/tex/earth-4096.webp") }, sun: { value: new T.Vector3(0, 0, 1) }, night: { value: 1 }, eye: { value: new T.Vector3() } },
       vertexShader: `varying vec2 vu; varying vec3 vn; varying vec3 vp; void main(){ vu=uv; vn=normal; vp=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
       fragmentShader: `uniform sampler2D map; uniform vec3 sun, eye; uniform float night; varying vec2 vu; varying vec3 vn, vp;
         void main(){ vec3 c=texture2D(map,vu).rgb; vec3 up=normalize(vp); float s=dot(up,sun), aa=fwidth(s)*1.2+.0015;
@@ -46,7 +46,7 @@ export class Globe {
     const hull = (r: number, color: number, opacity: number) => { const m = new T.Mesh(new T.SphereGeometry(r, 128, 96), new T.MeshBasicMaterial({ color, side: T.BackSide, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 })); this.scene.add(m); return m; };
     this.ink = hull(1.012, 0x1d2f52, 1); this.halo = hull(1.055, 0xffffff, 0.2);
     this.loop(0); this.onReady?.();
-    if (big) { const t = await tex("./tex/earth-8192.webp"); this.earth.uniforms.map.value.dispose(); this.earth.uniforms.map.value = t; }
+    if (big) { const t = await tex("/tex/earth-8192.webp"); this.earth.uniforms.map.value.dispose(); this.earth.uniforms.map.value = t; }
   }
   ground(lat: number, lon: number) { const x = ((wrap(lon) + 180) / 360) * GW, y = ((90 - lat) / 180) * GH, i = Math.min(GW - 1, Math.floor(x)), j = Math.min(GH - 1, Math.floor(y)), fx = x - i, fy = y - j, W = GW + 1, h = this.hgt; return 1 + LIFT * ((h[j * W + i] * (1 - fx) + h[j * W + i + 1] * fx) * (1 - fy) + (h[(j + 1) * W + i] * (1 - fx) + h[(j + 1) * W + i + 1] * fx) * fy); }
   setCities(c: { n: string; lat: number; lon: number; pop: number }[]) {

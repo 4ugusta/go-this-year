@@ -21,4 +21,4 @@ const secure = (): Plugin => ({
   name: "secure-meta", apply: "build",
   transformIndexHtml: html => html.replace("<head>", `<head>\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`),
 });
-export default defineConfig({ base: "./", plugins: [react(), secure(), langPages()], build: { chunkSizeWarningLimit: 900 } });
+export default defineConfig({ base: "/", plugins: [react(), secure(), langPages()], build: { chunkSizeWarningLimit: 900 } });
