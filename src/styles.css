@@ -210,3 +210,15 @@ a.lnk{text-decoration:none}a.lnk:hover{text-decoration:underline}
 .topline .herofoot span{display:none}
 .topline .herofoot .lnk{padding:7px 10px 5px;font-size:14px}
 }
+/* Comfort: a named choice, what each one buys, and what it costs for this trip */
+.comfort{display:flex;flex-direction:column;gap:6px}.seg.tall button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 7px;line-height:18px}.seg.tall small{font-size:12px;line-height:16px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}.cnote{font-size:13px;line-height:18px;color:var(--ink2);margin:0;text-wrap:pretty}
+/* Language picker */
+.langpick{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;position:relative}.lp-n{font-weight:600}.lp-c{display:none;font-weight:600}.langpick:hover .lp-n{text-decoration:underline}.langpick:has(select:focus-visible){outline:2.5px solid var(--pri);outline-offset:2px}.langpick svg{width:14px;height:14px;stroke-width:2;flex:none}.langpick select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}[data-theme=night] .langpick select option{color:#111}
+header nav .langpick{padding:0 12px;border-radius:6px;font-weight:600;height:40px}.plan header nav .langpick{background:var(--panel);color:var(--ink);box-shadow:var(--sh)}.plan header nav .langpick:hover{background:color-mix(in oklch,var(--panel),var(--ink) 6%)}
+@media(max-width:760px){.plan header nav .langpick{padding:0 9px;font-size:13px;height:36px}.plan .lp-n{display:none}.plan .lp-c{display:inline}}
+/* Right to left: the page mirrors, the globe and numbers do not */
+/* The globe and panels keep their places; Arabic text runs right to left inside each box */
+[data-rtl] :is(h1,h2,h3,p:not(.brandline,.herofoot),label:not(.langpick,.curpick,.sw),dt,dd,blockquote,.lnote,.cnote,.hits li,.pc-text,.lr,.toast span){direction:rtl;text-align:start}[data-rtl] :is(input,select){direction:rtl}[data-rtl] :is(.roll,.stub-n,.stamp,.seg.tall small,em){direction:ltr;unicode-bidi:isolate}
+@media(max-width:760px){.herofoot .langpick .lp-c{display:inline}}
+
+.herofoot .langpick .lp-c{display:none}@media(max-width:760px){.herofoot .langpick .lp-c{display:inline}.herofoot .langpick .lp-n{display:none}}

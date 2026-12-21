@@ -11,4 +11,4 @@ export interface Airport { code: string; n: string; lat: number; lon: number; si
 export interface GroundRoute { km: number; ferryKm: number; path: [number, number][] }
 export interface Line { id: string; cat: Cat; label: string; how: string; lo: number; typ: number; hi: number; fixed?: boolean; off?: boolean }
 export type Cat = "travel" | "stay" | "food" | "local" | "fun" | "papers" | "cushion";
-export interface Option { mode: Mode; km: number; hours: number; lo: number; typ: number; hi: number; co2: number; path: [number, number][]; note: string; how: string; nights: number; ferryKm: number; from?: Airport; to?: Airport; changes?: number }
+export interface Option { mode: Mode; km: number; hours: number; lo: number; typ: number; hi: number; co2: number; path: [number, number][]; note: string; how: string; nights: number; ferryKm: number; from?: Airport; to?: Airport; changes?: number; guess?: boolean }
