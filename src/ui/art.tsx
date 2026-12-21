@@ -127,7 +127,87 @@ const India = () => <Svg vb="0 0 220 140" cls="card-art">
   <path {...F("clay")} d="M0 112c50-12 110-10 150 0s50 6 70 2v26H0z" opacity=".7" />
   <g transform="translate(150 84)" {...S} fill="var(--a-navy)"><path d="M6 20c0-8 6-14 14-12 3-6 10-6 13 0 4-2 8 0 8 4v8c3-2 6-6 6-10l4-4v8c0 6-4 10-8 12v12h-3V28h-20v10h-3V26c-6 0-11-2-11-6z" /></g>
 </Svg>;
-export const POSTCARD = [Japan, Europe, India];
+const Palm = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path {...F("clay")} d="M-2 0c4-24 10-44 20-62l5 2c-8 18-14 38-17 60z" />
+  {["M20-62c-14-10-30-8-40 2 14-2 26 0 40-2z", "M20-62c10-14 28-16 40-8-14 0-26 4-40 8z", "M20-62c-6-16-2-28 8-36-2 12-4 24-8 36z", "M20-62c16-2 30 6 34 20-10-8-22-14-34-20z", "M20-62c-14 2-26 12-28 26 8-10 18-18 28-26z"].map(d => <path key={d} {...F("green")} d={d} />)}
+</g>;
+const Waves = ({ y = 104 }: { y?: number }) => <><path d={`M0 ${y}c18 0 18-4 36-4s18 4 36 4 18-4 36-4 18 4 36 4 18-4 36-4 18 4 40 4`} {...S} stroke="var(--a-paper)" opacity=".8" /><path d={`M0 ${y + 14}c18 0 18-4 36-4s18 4 36 4 18-4 36-4 18 4 36 4 18-4 36-4 18 4 40 4`} {...S} stroke="var(--a-paper)" opacity=".5" /></>;
+const Goa = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="sea" /><circle cx="170" cy="38" r="18" fill="var(--a-coral)" /><Waves y={84} />
+  <path {...F("sun")} d="M0 106c50-12 130-14 220-4v38H0z" />
+  <Palm x={46} y={110} />
+  <path {...S} d="M150 110V82" /><path {...F("coral")} d="M126 84c4-15 44-15 48 0z" />
+</Svg>;
+const Kerala = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="sage" />
+  <path {...F("green")} d="M0 66c40-8 80-8 120-2s70 4 100-2v12H0z" />
+  <Palm x={18} y={74} s={0.8} /><Palm x={176} y={74} s={0.7} />
+  <path {...F("ochre")} d="M68 98c10-24 74-24 84 0z" /><path {...F("clay")} d="M56 98h108l-12 13H68z" />
+  {[84, 100, 116, 132].map(x => <rect key={x} x={x} y={88} width={7} height={7} rx={2} fill="var(--a-navy)" />)}
+  <path d="M40 122c20 0 20-3 40-3s20 3 40 3 20-3 40-3" {...S} stroke="var(--a-paper)" opacity=".6" />
+</Svg>;
+const Thailand = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="sea" /><Waves y={108} />
+  <path {...F("paper")} d="M74 96V70h72v26z" /><path {...F("coral")} d="M60 72l50-24 50 24z" /><path {...F("coral")} d="M76 52l34-18 34 18z" /><path {...F("ochre")} d="M106 36l4-24 4 24z" />
+  <rect x={103} y={78} width={14} height={18} rx={3} fill="var(--a-navy)" />
+  <path {...F("ochre")} d="M150 118h56l-8 9h-40z" /><path {...S} d="M194 118l10-16" />
+</Svg>;
+const Vietnam = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="sea" />
+  {["M8 78c0-30 8-44 16-44s14 20 14 44z", "M40 78c2-40 12-56 22-56s16 24 16 56z", "M150 78c0-26 8-38 16-38s12 18 12 38z", "M176 78c2-34 10-48 18-48s14 22 14 48z"].map(d => <path key={d} {...F("sage")} d={d} />)}
+  <Waves y={92} />
+  <path {...F("clay")} d="M80 108h64l-9 11H90z" /><path {...S} d="M100 108V68M122 108V74" />
+  <path {...F("coral")} d="M100 104V70l18 8-2 26z" /><path {...F("coral")} d="M122 104V76l14 7-2 21z" />
+</Svg>;
+const Mexico = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="ochre" /><circle cx="44" cy="36" r="16" fill="var(--a-coral)" />
+  {[[60, 100, 100, 12], [70, 88, 80, 12], [80, 76, 60, 12], [90, 64, 40, 12]].map(([x, y, w, hh]) => <path key={y} {...F("paper")} d={`M${x} ${y}h${w}l-8-${hh}H${x + 8}z`} />)}
+  <path {...F("clay")} d="M100 52h20V40h-20z" /><path {...F("clay")} d="M104 100l4-48h4l4 48z" />
+  <g {...F("green")}><rect x={176} y={66} width={12} height={40} rx={6} /><rect x={164} y={76} width={8} height={18} rx={4} /><rect x={192} y={72} width={8} height={16} rx={4} /></g>
+</Svg>;
+const NewYork = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="sea" />
+  {[[16, 22, 46], [40, 18, 30], [86, 20, 40], [108, 26, 54], [136, 18, 34], [156, 22, 48], [180, 22, 28]].map(([x, w, hh]) => <rect key={x} x={x} y={96 - hh} width={w} height={hh} fill="var(--a-navy)" {...{ stroke: "var(--a-ink)", strokeWidth: 2 }} />)}
+  <path {...F("navy")} d="M60 96V40h4v-8h10v8h4v56z" /><path {...S} d="M69 32V14" />
+  {[50, 62, 74].map(y => <path key={y} d={`M114 ${y}h14M162 ${y + 8}h10`} {...S} stroke="var(--a-sun)" />)}
+  <Waves y={108} />
+</Svg>;
+const Dubai = () => <Svg vb="0 0 220 140" cls="card-art">
+  <rect width="220" height="140" fill="var(--a-sun)" opacity=".55" /><circle cx="170" cy="40" r="18" fill="var(--a-coral)" />
+  <rect x={70} y={74} width={14} height={40} fill="var(--a-navy)" stroke="var(--a-ink)" strokeWidth={2} /><rect x={136} y={64} width={16} height={50} fill="var(--a-navy)" stroke="var(--a-ink)" strokeWidth={2} />
+  <path {...F("paper")} d="M98 112l6-48h4l2-26h2l1-28 1 28h2l2 26h4l6 48z" />
+  <path {...F("ochre")} d="M0 110c40-14 80-14 120-3s70 7 100 0v33H0z" /><path {...F("clay")} d="M0 124c50-9 110-8 150 0s50 5 70 2v14H0z" opacity=".7" />
+</Svg>;
+const CostaRica = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="green" />
+  <path {...F("clay")} d="M44 84l38-46h22l38 46z" /><path {...S} d="M90 34c-4-8 4-14 10-10 2-8 14-6 12 2" stroke="var(--a-paper)" />
+  <path {...F("green")} d="M0 92c10-10 20-10 30 0 10-12 24-12 34 0 10-10 22-10 32 0 12-12 26-12 38 0 10-10 22-10 32 0 12-10 24-10 34 0 6-4 14-4 20 0v48H0z" />
+  <Palm x={170} y={120} s={0.9} />
+</Svg>;
+const Bali = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="green" />
+  <path {...F("clay")} d="M62 96V56h5V46h5V36h5V26h7v70z" /><path {...F("clay")} d="M158 96V56h-5V46h-5V36h-5V26h-7v70z" />
+  {[[96, "sage"], [110, "green"], [124, "sage"]].map(([y, c]) => <path key={y} {...F(c as string)} d={`M0 ${y}c60-12 160-12 220 0v${y === 124 ? 16 : 14}c-60-12-160-12-220 0z`} />)}
+</Svg>;
+const SriLanka = () => <Svg vb="0 0 220 140" cls="card-art">
+  <rect width="220" height="140" fill="var(--a-sun)" opacity=".55" />
+  <path {...F("clay")} d="M70 98c0-26 6-50 18-56h44c12 6 18 30 18 56z" />
+  <path {...F("green")} d="M0 96c30-8 60-8 90 0s80 8 130 0v44H0z" />
+  <Palm x={26} y={112} s={0.9} />
+</Svg>;
+const Maldives = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="sea" /><circle cx="44" cy="34" r="14" fill="var(--a-coral)" />
+  <path {...S} d="M24 104h170" stroke="var(--a-paper)" strokeWidth={3} />
+  {[60, 110, 160].map(x => <g key={x}><path {...S} d={`M${x - 9} 96v18M${x + 9} 96v18`} /><path {...F("paper")} d={`M${x - 12} 84h24v12h-24z`} /><path {...F("clay")} d={`M${x - 16} 85l16-14 16 14z`} /></g>)}
+  <Waves y={122} />
+</Svg>;
+const Korea = () => <Svg vb="0 0 220 140" cls="card-art">
+  <Sky a="sky" b="sage" />
+  <path {...F("green")} d="M116 98c20-34 70-34 100 0z" /><path {...F("paper")} d="M162 72V38h6v34z" /><path {...F("paper")} d="M154 40h22l-3 7h-16z" /><path {...S} d="M165 38V20" />
+  <path {...F("coral")} d="M34 78h80v22H34z" />{[46, 64, 82, 100].map(x => <path key={x} d={`M${x} 80v20`} {...S} stroke="var(--a-paper)" />)}
+  <path {...F("navy")} d="M14 72c12 2 22-6 32-14h56c10 8 20 16 32 14l-10 8H24z" />
+</Svg>;
+export const POSTCARD: Record<string, () => JSX.Element> = { japan: Japan, europe: Europe, india: India, goa: Goa, kerala: Kerala, thailand: Thailand, vietnam: Vietnam, mexico: Mexico, newyork: NewYork, dubai: Dubai, costarica: CostaRica, bali: Bali, srilanka: SriLanka, maldives: Maldives, korea: Korea };
 
 /* Savings jar. f is 0..1. */
 export function Jar({ f }: { f: number }) {

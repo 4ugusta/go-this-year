@@ -45,6 +45,8 @@ export class World {
     return hits.sort((a, b) => b[1] - a[1]).slice(0, n).map(h => this.place(h[0]));
   }
   find(name: string, cc: string) { const k = norm(name); let b = -1; for (let i = 0; i < this.keys.length; i++) if (this.keys[i] === k && this.R.cc[this.R.c[i]] === cc && (b < 0 || this.score(i) > this.score(b))) b = i; return b < 0 ? null : this.place(b); }
+  /** The most notable place in a country. */
+  top(cc: string) { let b = -1; for (let i = 0; i < this.keys.length; i++) if (this.R.cc[this.R.c[i]] === cc && (b < 0 || this.score(i) > this.score(b))) b = i; return b < 0 ? null : this.place(b); }
   /** The best known place near a point on the globe. */
   nearest(lat: number, lon: number, max = 250) {
     let b = -1, bs = -1e9; const R = this.R;
