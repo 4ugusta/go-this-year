@@ -1,0 +1,23 @@
+{
+ "title": "Go This Year: free trip cost calculator and trip planner",
+ "description": "Go This Year is a free trip cost calculator. Plan a trip from one place to another with stops in between and see the likely cost of travel, stays, food and visas, the time it takes, the weather, and what to save each month. No account, open source.",
+ "ogTitle": "Go This Year: what will that trip really cost?",
+ "ogDescription": "A free trip cost calculator on a hand drawn globe. Pick where you start and where you want to go, and see the cost, the time and what to save each month.",
+ "twDescription": "A free trip cost calculator on a hand drawn globe. No account, open source.",
+ "appDescription": "Free trip cost calculator and planner. Estimates travel, stays, food, local transport, visas and spending for a trip with stops, plus the time, the weather and a monthly saving plan.",
+ "q1": "How does Go This Year estimate what a trip costs?",
+ "a1": "It finds a route over road, rail and flight networks, then prices each part from one file of stated assumptions, moved to each country by World Bank price levels. Every result is a range, worked out from many runs, not a single number.",
+ "q2": "Is it free, and does it need an account?",
+ "a2": "It is free, needs no account and sets no cookies. Trips are kept in your own browser. A shared link carries the whole trip in the part after the # sign, which browsers do not send to any server.",
+ "q3": "Can I plan a trip with several stops?",
+ "a3": "Yes. Add as many stops as you like between the start and the end, set the nights at each, and the cost, time and route update as you type.",
+ "q4": "Is the code open source?",
+ "a4": "Yes, under the MIT licence, at github.com/4ugusta/go-this-year. Fixes to prices, places and routes are welcome.",
+ "h1": "Go This Year: free trip cost calculator and trip planner",
+ "p1": "Go This Year is a free trip cost calculator and trip planner for the trip you keep putting off. Pick where you start and where you want to go, add stops in between, and see the likely cost of getting there, staying, eating, getting around and visas. It also shows how long the trip takes, the weather in the month you go, the papers you need, and how much to put aside each month until you leave.",
+ "h2a": "How the estimate works",
+ "p2": "Routes run over road, rail and flight networks from open data. Prices come from one published file of assumptions, adjusted to each country by World Bank price levels, and every answer is a range rather than one number.",
+ "h2b": "Free, private, open source",
+ "p3": "No account and no cookies. Trips stay in your browser, and we only count visits anonymously (<a href=\"/privacy.html\">privacy</a>). The code is MIT licensed on <a href=\"https://github.com/4ugusta/go-this-year\">GitHub</a>.",
+ "noscript": "The planner needs JavaScript to draw the globe and work out prices. Turn it on to plan a trip."
+}

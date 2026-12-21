@@ -1,0 +1,23 @@
+{
+ "title": "Reisekostenrechner kostenlos: Go This Year",
+ "description": "Kostenloser Reisekostenrechner mit Stopps: Transport, Unterkunft, Essen, Visa, Dauer, Wetter und Sparrate pro Monat. Ohne Konto, Open Source.",
+ "ogTitle": "Go This Year: Was kostet diese Reise wirklich?",
+ "ogDescription": "Ein kostenloser Reisekostenrechner auf einem handgezeichneten Globus. Wähle Start und Ziel und sieh Kosten, Dauer und wie viel du jeden Monat sparen solltest.",
+ "twDescription": "Ein kostenloser Reisekostenrechner auf einem handgezeichneten Globus. Ohne Konto, Open Source.",
+ "appDescription": "Kostenloser Reisekostenrechner und Reiseplaner. Schätzt Transport, Unterkunft, Essen, lokale Fahrten, Visa und Ausgaben für eine Reise mit Stopps, dazu Dauer, Wetter und einen monatlichen Sparplan.",
+ "q1": "Wie schätzt Go This Year die Kosten einer Reise?",
+ "a1": "Es findet eine Route über Straßen, Schienen und Flugnetze und bewertet dann jeden Teil anhand einer Datei mit offengelegten Annahmen, die mit den Preisniveaus der Weltbank an jedes Land angepasst wird. Jedes Ergebnis ist eine Spanne, berechnet aus vielen Durchläufen, und keine einzelne Zahl.",
+ "q2": "Ist es kostenlos und brauche ich ein Konto?",
+ "a2": "Es ist kostenlos, braucht kein Konto und setzt keine Cookies. Reisen bleiben in deinem eigenen Browser. Ein geteilter Link enthält die ganze Reise im Teil nach dem #-Zeichen, den Browser an keinen Server senden.",
+ "q3": "Kann ich eine Reise mit mehreren Stopps planen?",
+ "a3": "Ja. Füge zwischen Start und Ziel so viele Stopps hinzu, wie du willst, lege die Nächte für jeden fest, und Kosten, Dauer und Route aktualisieren sich beim Tippen.",
+ "q4": "Ist der Code Open Source?",
+ "a4": "Ja, unter der MIT-Lizenz, auf github.com/4ugusta/go-this-year. Korrekturen bei Preisen, Orten und Routen sind willkommen.",
+ "h1": "Reisekostenrechner und Reiseplaner kostenlos: Go This Year",
+ "p1": "Go This Year ist ein kostenloser Reisekostenrechner und Reiseplaner für die Reise, die du immer wieder aufschiebst. Wähle Start und Ziel, füge Stopps dazwischen hinzu und sieh die voraussichtlichen Kosten für Anreise, Unterkunft, Essen, Fortbewegung und Visa. Außerdem zeigt es, wie lange die Reise dauert, wie das Wetter in deinem Reisemonat ist, welche Papiere du brauchst und wie viel du jeden Monat zurücklegen solltest, bis du losfährst.",
+ "h2a": "So funktioniert die Schätzung",
+ "p2": "Routen laufen über Straßen, Schienen und Flugnetze aus offenen Daten. Die Preise stammen aus einer veröffentlichten Datei mit Annahmen, die mit den Preisniveaus der Weltbank an jedes Land angepasst wird, und jede Antwort ist eine Spanne statt einer einzelnen Zahl.",
+ "h2b": "Kostenlos, privat, Open Source",
+ "p3": "Kein Konto und keine Cookies. Reisen bleiben in deinem Browser, und wir zählen Besuche nur anonym (<a href='/privacy.html'>Datenschutz</a>). Der Code steht unter MIT-Lizenz auf <a href='https://github.com/4ugusta/go-this-year'>GitHub</a>.",
+ "noscript": "Der Planer braucht JavaScript, um den Globus zu zeichnen und Preise zu berechnen. Schalte es ein, um eine Reise zu planen."
+}

@@ -1,0 +1,23 @@
+{
+ "title": "Calculateur de coût de voyage gratuit : Go This Year",
+ "description": "Calculateur de coût de voyage gratuit avec étapes : transport, hébergement, repas, visas, durée, météo et épargne mensuelle. Sans compte, open source.",
+ "ogTitle": "Go This Year : combien coûtera vraiment ce voyage ?",
+ "ogDescription": "Un calculateur de coût de voyage gratuit sur un globe dessiné à la main. Choisissez votre départ et votre destination, et voyez le coût, la durée et combien mettre de côté chaque mois.",
+ "twDescription": "Un calculateur de coût de voyage gratuit sur un globe dessiné à la main. Sans compte, open source.",
+ "appDescription": "Calculateur et planificateur de voyage gratuit. Estime le transport, l'hébergement, les repas, les déplacements sur place, les visas et les dépenses d'un voyage avec étapes, plus la durée, la météo et un plan d'épargne mensuel.",
+ "q1": "Comment Go This Year estime-t-il le coût d'un voyage ?",
+ "a1": "Il trouve un itinéraire sur les réseaux routier, ferroviaire et aérien, puis chiffre chaque partie à partir d'un fichier d'hypothèses déclarées, ajusté à chaque pays selon les niveaux de prix de la Banque mondiale. Chaque résultat est une fourchette, calculée à partir de nombreuses simulations, et non un chiffre unique.",
+ "q2": "Est-ce gratuit, et faut-il un compte ?",
+ "a2": "C'est gratuit, sans compte et sans cookies. Les voyages sont conservés dans votre propre navigateur. Un lien partagé contient tout le voyage dans la partie après le signe #, que les navigateurs n'envoient à aucun serveur.",
+ "q3": "Puis-je planifier un voyage avec plusieurs étapes ?",
+ "a3": "Oui. Ajoutez autant d'étapes que vous voulez entre le départ et l'arrivée, indiquez les nuits à chacune, et le coût, la durée et l'itinéraire se mettent à jour pendant que vous saisissez.",
+ "q4": "Le code est-il open source ?",
+ "a4": "Oui, sous licence MIT, sur github.com/4ugusta/go-this-year. Les corrections de prix, de lieux et d'itinéraires sont les bienvenues.",
+ "h1": "Calculateur de coût de voyage et planificateur de voyage gratuit : Go This Year",
+ "p1": "Go This Year est un calculateur de coût de voyage et un planificateur de voyage gratuit pour le voyage que vous repoussez sans cesse. Choisissez votre départ et votre destination, ajoutez des étapes, et voyez le coût probable du trajet, de l'hébergement, des repas, des déplacements et des visas. Il indique aussi la durée du voyage, la météo du mois choisi, les papiers nécessaires et la somme à mettre de côté chaque mois jusqu'au départ.",
+ "h2a": "Comment fonctionne l'estimation",
+ "p2": "Les itinéraires passent par des réseaux routier, ferroviaire et aérien issus de données ouvertes. Les prix viennent d'un fichier public d'hypothèses, ajusté à chaque pays selon les niveaux de prix de la Banque mondiale, et chaque réponse est une fourchette plutôt qu'un chiffre unique.",
+ "h2b": "Gratuit, privé, open source",
+ "p3": "Sans compte et sans cookies. Les voyages restent dans votre navigateur, et nous comptons seulement les visites de façon anonyme (<a href='/privacy.html'>confidentialité</a>). Le code est sous licence MIT sur <a href='https://github.com/4ugusta/go-this-year'>GitHub</a>.",
+ "noscript": "Le planificateur a besoin de JavaScript pour dessiner le globe et calculer les prix. Activez-le pour planifier un voyage."
+}

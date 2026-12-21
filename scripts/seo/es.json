@@ -1,0 +1,23 @@
+{
+ "title": "Calculadora de costos de viaje gratis: Go This Year",
+ "description": "Go This Year: calculadora de costos de viaje gratis con paradas. Ve transporte, alojamiento, comida y visas, clima y cuánto ahorrar al mes. Sin cuenta.",
+ "ogTitle": "Go This Year: ¿cuánto costará realmente ese viaje?",
+ "ogDescription": "Calculadora de costos de viaje gratis sobre un globo dibujado a mano. Elige dónde empiezas y a dónde quieres ir, y mira el costo, el tiempo y cuánto ahorrar cada mes.",
+ "twDescription": "Calculadora de costos de viaje gratis sobre un globo dibujado a mano. Sin cuenta, código abierto.",
+ "appDescription": "Calculadora y planificador de viajes gratis. Estima transporte, alojamiento, comida, transporte local, visas y gastos de un viaje con paradas, más el tiempo, el clima y un plan de ahorro mensual.",
+ "q1": "¿Cómo calcula Go This Year cuánto cuesta un viaje?",
+ "a1": "Encuentra una ruta por redes de carretera, tren y vuelo, y luego pone precio a cada parte a partir de un archivo de supuestos declarados, ajustado a cada país con los niveles de precios del Banco Mundial. Cada resultado es un rango, calculado a partir de muchas simulaciones, no una sola cifra.",
+ "q2": "¿Es gratis y necesita una cuenta?",
+ "a2": "Es gratis, no necesita cuenta y no usa cookies. Los viajes se guardan en tu propio navegador. Un enlace compartido lleva todo el viaje en la parte después del signo #, que los navegadores no envían a ningún servidor.",
+ "q3": "¿Puedo planificar un viaje con varias paradas?",
+ "a3": "Sí. Añade todas las paradas que quieras entre el inicio y el final, define las noches en cada una, y el costo, el tiempo y la ruta se actualizan mientras escribes.",
+ "q4": "¿El código es abierto?",
+ "a4": "Sí, con licencia MIT, en github.com/4ugusta/go-this-year. Se agradecen correcciones de precios, lugares y rutas.",
+ "h1": "Calculadora de costos de viaje y planificador de viajes gratis: Go This Year",
+ "p1": "Go This Year es una calculadora de costos de viaje y planificador de viajes gratis para ese viaje que sigues posponiendo. Elige dónde empiezas y a dónde quieres ir, añade paradas intermedias y mira el costo probable de llegar, alojarte, comer, moverte y de las visas. También muestra cuánto dura el viaje, el clima del mes en que vas, los documentos que necesitas y cuánto apartar cada mes hasta la salida.",
+ "h2a": "Cómo funciona la estimación",
+ "p2": "Las rutas pasan por redes de carretera, tren y vuelo de datos abiertos. Los precios vienen de un archivo publicado de supuestos, ajustado a cada país con los niveles de precios del Banco Mundial, y cada respuesta es un rango y no una sola cifra.",
+ "h2b": "Gratis, privado y de código abierto",
+ "p3": "Sin cuenta y sin cookies. Los viajes se quedan en tu navegador y solo contamos las visitas de forma anónima (<a href='/privacy.html'>privacidad</a>). El código tiene licencia MIT en <a href='https://github.com/4ugusta/go-this-year'>GitHub</a>.",
+ "noscript": "El planificador necesita JavaScript para dibujar el globo y calcular los precios. Actívalo para planificar un viaje."
+}

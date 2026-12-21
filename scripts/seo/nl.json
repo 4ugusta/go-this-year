@@ -1,0 +1,23 @@
+{
+ "title": "Reiskostencalculator gratis: Go This Year",
+ "description": "Gratis reiskostencalculator met tussenstops: vervoer, verblijf, eten, visa, reistijd, weer en hoeveel je per maand moet sparen. Geen account, open source.",
+ "ogTitle": "Go This Year: wat gaat die reis echt kosten?",
+ "ogDescription": "Een gratis reiskostencalculator op een met de hand getekende wereldbol. Kies waar je begint en waar je heen wilt, en zie de kosten, de tijd en hoeveel je per maand opzij moet zetten.",
+ "twDescription": "Een gratis reiskostencalculator op een met de hand getekende wereldbol. Geen account, open source.",
+ "appDescription": "Gratis reiskostencalculator en reisplanner. Schat vervoer, verblijf, eten, lokaal vervoer, visa en uitgaven voor een reis met tussenstops, plus de reistijd, het weer en een maandelijks spaarplan.",
+ "q1": "Hoe schat Go This Year wat een reis kost?",
+ "a1": "Het zoekt een route over weg, spoor en vluchtnetwerken en prijst dan elk onderdeel uit één bestand met vermelde aannames, voor elk land aangepast met de prijsniveaus van de Wereldbank. Elk resultaat is een bereik, berekend uit veel runs, geen enkel getal.",
+ "q2": "Is het gratis en heb ik een account nodig?",
+ "a2": "Het is gratis, heeft geen account nodig en plaatst geen cookies. Reizen blijven in je eigen browser. Een gedeelde link bevat de hele reis in het deel na het #-teken, dat browsers naar geen enkele server sturen.",
+ "q3": "Kan ik een reis met meerdere stops plannen?",
+ "a3": "Ja. Voeg zoveel stops toe als je wilt tussen begin en eind, stel de nachten bij elke stop in, en kosten, tijd en route worden bijgewerkt terwijl je typt.",
+ "q4": "Is de code open source?",
+ "a4": "Ja, onder de MIT-licentie, op github.com/4ugusta/go-this-year. Verbeteringen aan prijzen, plaatsen en routes zijn welkom.",
+ "h1": "Gratis reiskostencalculator en reisplanner: Go This Year",
+ "p1": "Go This Year is een gratis reiskostencalculator en reisplanner voor de reis die je steeds uitstelt. Kies waar je begint en waar je heen wilt, voeg tussenstops toe en zie de waarschijnlijke kosten van erheen gaan, verblijven, eten, rondkomen en visa. Het toont ook hoe lang de reis duurt, het weer in de maand dat je gaat, de papieren die je nodig hebt en hoeveel je elke maand opzij moet zetten tot je vertrekt.",
+ "h2a": "Hoe de schatting werkt",
+ "p2": "Routes lopen over weg, spoor en vluchtnetwerken uit open data. Prijzen komen uit één gepubliceerd bestand met aannames, voor elk land aangepast met de prijsniveaus van de Wereldbank, en elk antwoord is een bereik in plaats van één getal.",
+ "h2b": "Gratis, privé, open source",
+ "p3": "Geen account en geen cookies. Reizen blijven in je browser en we tellen bezoeken alleen anoniem (<a href='/privacy.html'>privacy</a>). De code heeft een MIT-licentie op <a href='https://github.com/4ugusta/go-this-year'>GitHub</a>.",
+ "noscript": "De planner heeft JavaScript nodig om de wereldbol te tekenen en prijzen te berekenen. Zet het aan om een reis te plannen."
+}

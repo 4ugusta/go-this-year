@@ -11,9 +11,11 @@ export interface State { ready: boolean; heavy: boolean; failed: boolean; trips:
 const read = <T,>(k: string, d: T): T => { try { return JSON.parse(localStorage.getItem(k) ?? "") ?? d; } catch { return d; } };
 let s: State = { ready: false, heavy: false, failed: false, trips: [], id: null, prefs: read<Prefs>(PREF, { currency: "", passport: "", night: null }), toast: null };
 const subs = new Set<() => void>();
-const langReady = setLang(s.prefs.lang || "en");
+/** A language page (gothisyear.com/es/) opens in its language; elsewhere the saved choice, then a guess in boot(). */
+const pathLang = typeof location === "undefined" ? undefined : location.pathname.match(/^\/([a-z]{2})\/?$/)?.[1];
+const langReady = setLang(pathLang || s.prefs.lang || "en");
 /** Switches every word on the site, and remembers it on this device. */
-export async function chooseLang(l: string) { await setLang(l); set({ prefs: { ...s.prefs, lang: l } }); }
+export async function chooseLang(l: string) { await setLang(l); if (/^\/([a-z]{2}\/?)?$/.test(location.pathname)) history.replaceState(history.state, "", (l === "en" ? "/" : `/${l}/`) + location.hash); set({ prefs: { ...s.prefs, lang: l } }); }
 export const get = () => s;
 export function set(p: Partial<State>) { s = { ...s, ...p }; if (p.trips) try { localStorage.setItem(KEY, JSON.stringify(s.trips)); } catch { s = { ...s, toast: { text: t("This browser is not letting us save. Copy the link to keep your trip."), n: Date.now() } }; } if (p.prefs) try { localStorage.setItem(PREF, JSON.stringify(s.prefs)); } catch { /* storage is off */ } subs.forEach(f => f()); }
 export const useStore = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f); }, get);
@@ -45,7 +47,7 @@ export async function unlink(h: string) { const raw = Uint8Array.from(atob(h.rep
 export async function boot() {
   try { await world.load(); } catch { set({ failed: true }); return; }
   if (!s.prefs.passport) { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone.replace("Asia/Calcutta", "Asia/Kolkata"), i = world.R.z.findIndex(z => world.R.tz[z] === tz), lang = (() => { try { return new Intl.Locale(navigator.language).maximize().region ?? ""; } catch { return ""; } })(), cc = i >= 0 ? world.R.cc[world.R.c[i]] : world.C[lang] ? lang : "US", cur = world.C[cc].cur; s = { ...s, prefs: { ...s.prefs, passport: cc, currency: world.fx.rates[cur] ? cur : "USD" } }; }
-  await langReady; if (!s.prefs.lang) await setLang(pick(world.C[s.prefs.passport]?.lang ?? "", navigator.languages ?? [navigator.language], s.prefs.passport));
+  await langReady; if (!s.prefs.lang && !pathLang) await setLang(pick(world.C[s.prefs.passport]?.lang ?? "", navigator.languages ?? [navigator.language], s.prefs.passport));
   set({ ready: true, trips: read<any[]>(KEY, []).map(clean).filter(Boolean) as Trip[] });
   const route = async () => { const h = location.hash; if (h.startsWith("#t=")) { const tr = await unlink(h.slice(3)).catch(() => null); if (tr) { tr.id = uid(); set({ trips: [tr, ...s.trips], id: tr.id }); history.replaceState(null, "", "#trip=" + tr.id); toast(t("This trip is now a copy of your own. Change anything.")); } else toast(t("That link is damaged. Ask for it again.")); } else { const id = h.startsWith("#trip=") ? h.slice(6) : null; set({ id: s.trips.some(t => t.id === id) ? id : null }); } };
   await route(); addEventListener("popstate", route); addEventListener("hashchange", route);
