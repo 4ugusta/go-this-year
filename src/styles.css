@@ -179,3 +179,14 @@ a.lnk{text-decoration:none}a.lnk:hover{text-decoration:underline}
 .tp-ends b[data-long="2"]{font-size:13.5px}
 .tp-ends[data-tight]{grid-template-columns:1fr 40px 1fr}.tp-ends[data-tight] .tp-way i{display:none}.tp-ends b{overflow-wrap:anywhere}
 .tp-ends[data-tight]{grid-template-columns:1fr;gap:6px}.tp-ends[data-tight] .tp-way{display:none}.tp-ends[data-tight]>div:last-child{text-align:left}.tp-ends[data-tight]>div{display:flex;align-items:baseline;gap:10px}.tp-ends[data-tight] small{flex:none;width:38px}
+
+/* 21 Dec: day/night switch on home, and night contrast on the hero */
+.herofoot .mode{display:inline-flex;align-items:center;gap:5px}.herofoot .mode svg{width:14px;height:14px;margin-top:-2px;stroke-width:2}
+[data-theme=night] .herofoot span{color:oklch(.82 .03 255)}
+[data-theme=night] .pass .lnk,[data-theme=night] .addvia{color:oklch(.42 .12 255)}
+@media(max-width:760px){
+[data-theme=night] .hero{background:linear-gradient(180deg,transparent 300px,oklch(.2 .06 246/.94) 420px)!important;background-attachment:local!important}
+[data-theme=night] .brandline,[data-theme=night] .herofoot{background:oklch(.27 .05 262);color:#fff}
+[data-theme=night] .herofoot span{color:oklch(.85 .03 255)}
+[data-theme=night] .hero .herofoot .lnk{color:oklch(.85 .08 240)}
+}

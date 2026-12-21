@@ -1,6 +1,6 @@
 import { track } from "./track";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Plus, Trash2, Upload, X } from "lucide-react";
+import { Check, Moon, Plus, Sun, Trash2, Upload, X } from "lucide-react";
 import { globe } from "./App"; import { POSTCARD, VEH } from "./art"; import { Roll } from "./Roll"; import { MODE } from "./Planner";
 import { legKey, parseDate, quote } from "../engine/cost";
 import type { Mode, Place } from "../engine/types";
@@ -27,7 +27,7 @@ export function Home({ mid, onMethod }: { mid: string; onMethod: () => void }) {
   useEffect(() => { if (!globe) return; if (!live) { globe.setMode("home", night); return; } globe.keepWhole = innerWidth > 900; globe.setMode("plan", night); globe.setTrip(live.t.stops.map((x, i) => ({ id: x.id, p: x.p, n: i, home: i === 0 })), live.q.legs.filter(l => l.pick).map(l => ({ key: l.key, mode: l.pick!.mode, path: l.pick!.path }))); }, [lsig]);
   const main = live?.q.legs[0]?.pick, Vh = main ? VEH[main.mode] : null, today = new Date();
   return <main className="hero"><div className="col">
-    <div className="topline"><p className="brandline"><img src="./icon.svg" alt="" width={30} height={30} />Go This Year</p><p className="herofoot"><span>Free, no account, no cookies.</span><button className="lnk" onClick={onMethod}>How we estimate</button><a className="lnk" href="/privacy.html">Privacy</a></p></div>
+    <div className="topline"><p className="brandline"><img src="./icon.svg" alt="" width={30} height={30} />Go This Year</p><p className="herofoot"><span>Free, no account, no cookies.</span><button className="lnk" onClick={onMethod}>How we estimate</button><a className="lnk" href="/privacy.html">Privacy</a><button type="button" className="lnk mode" aria-label={night ? "Switch to day" : "Switch to night"} onClick={() => { set({ prefs: { ...s.prefs, night: !night } }); track("theme_switched", { to: night ? "day" : "night" }); }}>{night ? <Sun /> : <Moon />}{night ? "Day" : "Night"}</button></p></div>
     <h1>Finally go this year.</h1>
     <p className="lede">Go This Year prices the trip you keep putting off for {y}: what it will likely cost, how long it takes, and what to set aside each month until you leave.</p>
     <form onSubmit={go} className="pass" data-live={!!live}>
