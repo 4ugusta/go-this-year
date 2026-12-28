@@ -3,12 +3,13 @@ import react from "@vitejs/plugin-react";
 import { langPages } from "./scripts/lang-pages";
 
 // GitHub Pages cannot send response headers, so the production page carries its security policy as meta tags.
-// Only PostHog (analytics and session replay, see src/ui/track.ts) may be reached besides this site.
+// Only PostHog (analytics and session replay, see src/ui/track.ts) and Google Analytics (Google's tag, configured
+// by public/ga.js, 28 Dec 2026) may be reached besides this site.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' https://us-assets.i.posthog.com",
-  "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com",
-  "img-src 'self' data: blob:",
+  "script-src 'self' https://us-assets.i.posthog.com https://www.googletagmanager.com",
+  "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "img-src 'self' data: blob: https://*.google-analytics.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "worker-src 'self' blob:",
