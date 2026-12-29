@@ -1,0 +1,20 @@
+# Go This Year
+
+> Go This Year is a free trip cost calculator and trip planner that runs in the browser. Pick where you start and where you want to go, add stops in between, and see a range for the cost of travel, stays, food, getting around and visas, with the time it takes, the weather in the month you go and what to save each month. No account. Open source under the MIT licence.
+
+## Pages
+
+- [Trip cost calculator](https://gothisyear.com/): the planner, in English
+- [Privacy](https://gothisyear.com/privacy.html): trips stay in your own browser; what is counted and what is not
+
+The same page in other languages: [Spanish](https://gothisyear.com/es/), [French](https://gothisyear.com/fr/), [Portuguese](https://gothisyear.com/pt/), [German](https://gothisyear.com/de/), [Italian](https://gothisyear.com/it/), [Dutch](https://gothisyear.com/nl/), [Arabic](https://gothisyear.com/ar/), [Hindi](https://gothisyear.com/hi/), [Russian](https://gothisyear.com/ru/), [Japanese](https://gothisyear.com/ja/), [Korean](https://gothisyear.com/ko/), [Chinese](https://gothisyear.com/zh/)
+
+## How the estimate works
+
+- Routes run over road, rail and flight networks built from open data.
+- Prices come from one published file of assumptions, moved to each country by World Bank price levels.
+- Every answer is a range from many runs, not one number. It is an estimate, not a quote or a booking.
+
+## Source
+
+- [Code on GitHub](https://github.com/4ugusta/go-this-year): MIT licence; fixes to prices, places and routes are welcome

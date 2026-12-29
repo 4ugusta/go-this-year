@@ -1,4 +1,5 @@
 import fs from "node:fs"; import path from "node:path"; import type { Plugin } from "vite";
+import { LANGS as NAMES } from "../src/i18n";
 // One static page per language (gothisyear.com/es/ and so on) so search engines can find the site in each language.
 // Each is the built English page with its search text swapped for scripts/seo/<lang>.json, its own address,
 // and hreflang links between all of them. The app reads the language from the address (src/ui/store.ts).
@@ -7,9 +8,12 @@ const url = (l: string) => l === "en" ? SITE : `${SITE}${l}/`;
 export const langPages = (): Plugin => ({
   name: "lang-pages", apply: "build",
   closeBundle() {
-    const dist = path.resolve("dist"), seo = (l: string) => JSON.parse(fs.readFileSync(path.resolve("scripts/seo", l + ".json"), "utf8")), en = seo("en"), html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+    const dist = path.resolve("dist"), seo = (l: string) => JSON.parse(fs.readFileSync(path.resolve("scripts/seo", l + ".json"), "utf8")), en = seo("en"), built = fs.readFileSync(path.join(dist, "index.html"), "utf8");
     const alt = ["en", ...LANGS].map(l => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}">`;
+    // Plain links between the language pages: the picker in the app is a menu, which a crawler cannot follow.
+    const nav = `<p>${NAMES.map(([l, n]) => `<a href="${url(l)}" hreflang="${l}" lang="${l}">${n}</a>`).join(", ")}</p>\n<noscript>`;
     const sub = (s: string, a: string, b: string) => { if (!s.includes(a)) throw new Error("lang-pages: text not found in the built page: " + a.slice(0, 60)); return s.split(a).join(b); };
+    const html = sub(built, "<noscript>", nav);
     fs.writeFileSync(path.join(dist, "index.html"), sub(html, "</head>", alt + "</head>"));
     for (const l of LANGS) {
       const t = seo(l); let h = html;
